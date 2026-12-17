@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>補助金申請 お打ち合わせ予約</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10141f);--ink:light-dark(#131a2b,#eef1f8);--sub:light-dark(#566078,#a5aec4);--line:light-dark(#d9deea,#2e3649);--main:#4558bd;--soft:light-dark(#e4f4fb,#1d3550);--link:light-dark(#3d4fb0,#a3c4ff);--bad:light-dark(#b3261e,#ffb4ab)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #ff9f1c;outline-offset:2px}[hidden]{display:none!important}
+.bar{background:#fff;padding:14px 0}.bar img{display:block;height:38px;width:auto}header{background:var(--main);color:#fff;padding:24px 0 20px;border-top:4px solid #2bbcdc}.bar>div,header>div,main{max-width:960px;margin:auto;padding-inline:20px}
+h1{font-size:clamp(22px,4.5vw,32px);line-height:1.3;margin:0 0 4px}header p{margin:0}h2{font-size:19px;margin:0 0 12px}
+main{padding:26px 20px 60px}
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:36px}
+.mon{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.mon h2{margin:0}
+.b{min-height:46px;padding:8px 20px;border-radius:8px;border:1px solid var(--line);background:none;white-space:nowrap}
+.b.go{background:var(--main);border-color:var(--main);color:#fff;font-weight:700}.b:disabled{opacity:.4;cursor:default}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.cal span{font-size:13px;color:var(--sub);padding:4px 0}
+.cal button{height:52px;border:0;border-radius:8px;background:none;font-size:17px;padding:0}
+.cal button:disabled{color:var(--sub);opacity:.5;cursor:default}
+.cal button:enabled{background:var(--soft);font-weight:700}
+.cal button[aria-pressed=true],.times button[aria-pressed=true]{background:var(--main);color:#fff;border-color:var(--main)}
+.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:8px}
+.times button{min-height:58px;border:1px solid var(--line);border-radius:8px;background:none;font-size:18px;font-weight:700;line-height:1.3}
+.times small{display:block;font-size:13px;font-weight:400}
+form{border-top:2px solid var(--ink);margin-top:30px;padding-top:20px;max-width:560px}
+label{display:block;margin:0 0 14px;font-weight:700;font-size:15px}
+input,textarea,select{font:inherit;color:inherit;display:block;width:100%;margin-top:4px;padding:11px 12px;border:1px solid var(--sub);border-radius:8px;background:var(--bg);font-size:16px;font-weight:400}
+.pick{font-size:20px;font-weight:700;margin:0 0 16px}.sub{color:var(--sub);margin:0 0 14px;font-size:15px}
+.err{color:var(--bad);font-weight:700;margin:0 0 14px}a{color:var(--link);overflow-wrap:anywhere}
+dl{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:10px 12px;margin:0 0 24px;padding:18px 0;border-block:1px solid var(--line)}dt{color:var(--sub)}dd{margin:0;font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;table-layout:fixed}th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top;font-size:14px;overflow-wrap:anywhere}
+th:first-child{width:112px}thead th{background:var(--soft)}td.on{background:var(--main);color:#fff}td.on a{color:#fff}td.no{background:var(--line)}td.ok{color:var(--link)}td.wait{color:var(--sub)}
+@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr);gap:26px}.cal button{height:46px}.mon{gap:8px}.mon .b{padding:8px 12px}.mon h2{font-size:17px;text-align:center}}
+</style></head><body>
+<div class="bar"><div><img alt="meeting（株式会社meeting technology）" width="158" height="38" src="data:image/webp;base64,UklGRpoRAABXRUJQVlA4WAoAAAAwAAAAJwEARgAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZBTFBIoAoAAAHwh23bciX+/12LTsFAJ+xWnO5uu8Zi2nbKbn2NnWAnYHd3NwJ2t2Ji5wwKkou1zj+u+76e51mwsdxef0XEBJBRz/C5N7P/nfk6mf7Bbicylr5Jbr9tRGpGTk52StL8QuZ4Rd4Hzxzk9vVLgzp3iDnR0P7X280r8RB2FW5+YEY4hPay7l1fOKGfYsZ0CXq7d7vhEJw045Fot3sXB+lFE2wZouPu3RbRERPosijOveuULXD2N2OhqIV753lecDfEjFefSoLdO/osOVdTh0xtrHtci9z9d66kP88Aztcik+vcQbYTSG5BLwDrTVo8ox6ZH/jr1DkT69OLTi8iIps3vRD0LN2g/+Cho/76tJQZNtvrzYbM3xA5+O+KXl7unWfzjXZo0y+PDjdg+3BBNvQp2+oHum9+fR/A6O73BLYGh2D0Wd9CBaX9AFArH2lyCSamxvirSh2E8TTHtSYFqbr5RmDMU5iac6YkEdm+zIHJYwMKIo2joiKj3hbtZfXyi5B9MP1SHaKfYf7Z8gWQ+QDwh+gQq5VPBN+Ehfdq0B0LcL1kwWMOayXayxrkDz4XYeUje7VSVmCHV8GktahwcPGXwyhf9FgGadrxCe1/7bPqoiMjV4XsZP8+mpSDkzu3aDzklAiLbAWSdqJ8tGWO4GbHEFJ6lJ/r0Diz+/rbFQsrkzqs/+l0nT2ioDGDdTBiyx8KQ/9skjdJP7itAvD2DwBufkhSz0gd/gsuYMxkvxrxyB8G6FL+spG83DlVVmZiYDoulCKD36dpsvtZ4xvoExKgeKvH9DXLR3/vofOqP2jK4nH96vuYEhIxesrqOWN+KW7e1/2mLVkU2/EdQ4X8vOYCcHb1DQwIkUhtgZ6hvl6K0PaDZ66M7NbY25wiTboPHNDmY5F/lia9PRl+5Z4CWXhzYG4lMtxcg5s+lgDAfSKKSILaOdyDVZoLrSO6kKHGp6G/3MpmRvFl0KeNfFkUDTjB7QAQotrsBBy1NCUAIIqIWp6ENmdOmLFfjkCdNjSAqOuFq+dvUiNoe5OJtZwKPN9ZKIJMnJKlQl3LnpDfekiTQon6QJxSVfbOGcjvNTbkORMGJ3gLYiEvoUoAgJqacmwCVT4N8bMPDYSfgTTtC5oIAB5xmgdk6grVMxQlbxMCLmq2WfYo5ALkBygaBm8HSJo4YXiagZcuwHDSy7qZBl4SNdKUZFHfZMFgejlRRC7kzrajWHFoW5oTooL9LzK1tyY1wKqn5wBkrejeccAeBXYBQPrKAQOnHFJghKA9lLu7N/zut/6HFZgrKvkE/N74n76I6LTeyXA9TPPT/JmxV9iBmJkz53uo9rOvNa+ykw4A2dsH/9lm2CkFlknqQflkzYQ+IzbaAdivsW80D73NoZmq1P3m+GersmtZxfuS8r1nDICzk434+0ksU/cO+OE3SV3tFMNPkpMAkNmG1F5TGPZqeCyA3PYk3ckaacowPiCElB+nMITpyqWzWz+R0nsAtNGatWTyhyo4zKFYVeZE6zLeIG0H1dPqpC3J8IHK8x5b503COHZPMAEA/qtBwtYMtSSzAaCVKJ7V0ZRWZX1A+k8UbXVHACCpOOk/SVOd0rQ0i56q7D7mtFA5tljXgPQhqiYk3MM6q3oDwCl/kno9A4AOmhIAkPUxiWexk5JZrL2xuppSqoYkPcgWaz4DgNwKJK2tSte8ZVpMluI6mfumCictO0/SS+wSSeeysaonAOzvk3wQ26GZyKJJ/gpDqBV7zVhF4t7ssGYrG0/yLQp9kGllk1hqF5NCNPcs6yg6xqaLotgMRXMAOEUGQ50AHN4KWxYrb4A2sw6C2S7xpewTdkUDHm6gpgEP0+i9O4BjAJnso0mx7HUPySH2m00yhk1XLALg7G2EkgDgTcUHAHCDjPZkY1yMPEVvsauqD9ktMpot8zKP6OXX/cjsAM0TywJJmsAakXQci1bcYE0NLWH1FYPYFkNfsQ2u9YDkr7FkVV+2ytAxWQkrrCyruWYZifezhqIoFqMAv3Tyxtmz5/WXzqawXoo1LP3YoaSk8/oLp5PYOde6YqASu6aawgYZWsNyNLXyRl1NglWpHqID7Btj01lRhcmDFLuYyQ9d65yBqixJtYB1MDSHXdP8L2/0UWUusAokPsi+E41h0ewVK4YrElxiliucNBDOklU7WUtDk9gQzcm8cVhlb2NVtmw/q2lSCQc7GB+feCA+MSEhPj4+ISEhLiExIfFwW8UudmvPnoPx8QkJ8cqEuAOJ8fv3bzDS1qKzBqqxa6pN7A9D89j7mifV80K1O6rs6vkFgdcgC1ezqWSxol2emcF6GDrIvB+oMD4vRNpVN8mqLNdJY99ZMYmtJCKbzNOM9nlmBIskbwOpjOZpHvu7XvB9qKfmsSg2XXGAjbSiJbtLFs9k7fJMK3aQDL4HxQcaDHK9QVA73skfbEQ0jB20oixDGVdoa6yO7IwFFRh8DUxS2e5oMqu6WvlHKsdJsixbdsA0/jpDNQvoApvmCu1EcS5FD1kPWZhTRR01WO9itrVQ23/KR+gAizcwfk7MvIU1NB1ZVllZ87nT5y/7K/8Yx9JfFu2ExjdHg0au9bNdk+lpXY4L1WLoLVoOAHdJfwcAzvtJGoDXlMxgHUR7TThrxnVNmAMALhfTea6DjtpkalJKuVLZdKgdzck6yPazb0Rj2GQVLWOYFKx5+zj4u4KvGC5W14RGgs8i6Vh2q6gkgdWWXTDjhob+Znje2pP5trwDwKmhQxoc9XYdvyOpmp3kArkm1BRFsliFjXyPMqSuatng8zo9E6FsQ9IuDNg7oMlntVsuzgA/5C1qyIDLJ68UVcWzmrIzBmqw6zoazQAkrt7/APzIYYcmXIeF3q7iMQdO1b1qrgCLxrIYBRF5bGAGu5D8F4U80ZPEnv8pABQR1deUMaMaSxbQLw6F/kjAAWhovA6DXSUS+hHkCrmyI6yWKIpFa7yIemQYSP6EjL6bZOQfMtpAF6ZKZHU1pdl5A1XYNQmVWSmx9yE6Jgi6oHP0do3u0Dr3+Fi2et3aDStlQ9et3rj+DdFPa9auX91ew4MjnwpOtPEgE5teEjwdU4yMf7iVOU74qYZs27hly1ua0DUrVm6IMlBmzbo1a8eLiMp123HXCdze3DmUiJIFFO7QAG1coT30yRUon36944i5M8b1+aYYmR3S4p/oGZMGRlQhs32DbJSPPgdwVUV/CdJ+sa6mQ3enCbmrNiIPja0wAOzSUKwO6GhVk0fQjye3uD7rpqMEgaOTNREp0NpXe7hH61lFgd9JHVL6WNE6Ffo4H3JXA2Vf5gA4TtLAqzrYh5jXOwv6w0Hkrv6Q+qfkozQA+ElEock6pEd5m2PrB+GxUHJTKx0CMP8tVe2V4PvIYIn7OmCpnxneMyE8XoTc1ftQZlyJO/gY6ot+Rqj4FYF9Z4ixoH3Q514sS25rpQsK8YoAMl70tA7YV9JIqePQ5x4PIXe27T3Z0YZkatAVAa4VloUdhjAuiNzct4ftepQFpF5e3qsqmR20TJeLQbIJ0DsWedOLwMCFGuBfm8R2XOdYZKMXg16TdGdJnKTJGUMvDnsAyAYwXjbRmcPu/kUvEn8Avx4qC7sFAM/r0ovF8EOO3DUlyWCFJfdT1xaj/3sEVlA4IAQFAABwHQCdASooAUcAPm02mEikIyKiJXUI0IANiU2v2Ntz9LAHjgv/5z99sorlod7xjzOAYgBpDPAP4AY/I+RRv755w1lfrvF+UB5sXInoH9BXmAfpz0k/MB+ynVA9AD+odR36DXlz+yD/hP+N6VXqAf/+j5bSvaumcXdmiaoSR0nVNUbplS4cmdJI/aOCOSyxUHnBcZ0n/RvbdyLOmaX0XgyHaLlPO5tUTmt27WBE1IZr2HiiUdRJWbw8viAsfghK1ICNUhFDZ9V262XFf+1dqBfq554cLMgVClaIk8kDiltet6iJHmkgXkIXCeYKpiKLYdkXHa0AAP7+z6WEAqf+FrZL8fonMC4AkvgWzmuqv3f7PRXxFcqRzXLrKi2xsABA4pTJKfNJOcr2a/nOH8vqZIIEe8grKWqUytYU6EDCIp2Q4g0rDTVYSHArP/79xz2iE+43jKt2iwpRT7yzG8GU3+/GLm9M+Dt57p07t/pQ9qedLJl877Iv2+gWfLg/2u7pXhghJ66hUlJ4vD1l1nDphDorsZgvpcuf9ujdKMPX6zu1YYEDxIeflYbHJu2OFuy3sAAAALXAxOiPhNOuLn2WwBdBVwqBmFxfwFeO3sGI4ugoLrZOjYK5v5kZX1/K4FfliVNMEzLIyKqqEhHEK0Fff/FFCtb5ZMq1c4tn/1ibSlYiP+UC9G0jG6eeULVveUWzErL/gqA3dLLfJ8ZAVsRrj+VKTood7zOA01oEVdPZvzCINtAiwe2+PSI65vh2rJ7FhwrNnKgozJzK6cYGUiRj4Dpgf+QCwTp995CufB+q8LnRGjrGEFMChmR/bUAHkMMCNbv05cn/ndsBD9zUmxBmylmknPb8g7x2eX/WDE/l0LBd9dNLb8WFfqTOsJ0mL7CHmPefhPhC/j5cab6H76VPF0CdukoF86nmHbOjc3lFg4vWADWSq3OGc6EbZs583dda6Cff4y+EEeeA5QMhiyKMpC9MlM0HgrR0N6/UHs0MBPt1RtUbi/Fjmz7fgPKNNI2isWc3/4fRdd9StXCvR7Z2JMwLdfpR0M3/CykwgY4muSAnuflz2F4o8FJ9D8xbIXYYG4rZrLIJL2Tzp+J4vkYs4OvDAVPXg0fz3BNF8ngDrWXw49A5gZlw2Ggt6OTA3O38lBb1+FqL2iqC0wEOZVy4oc0SQSpldnrFLI2w2T787NNCZZ4aaByq7WinM1YgarEffNDsWZcYDBQhzvNDUaKFbA7gmspNuaBTNUG+qke/PUVdqecVicTQGHx2SyCxHMQfSU14AHS5P+C9qjQKlmIwSrURRpa6TOrhW2sz5nGzYELUtvIrBPWJhp8N8H6HDZuFnJzMIaFX3f6hTZyou6Iod3we0B29/Xag4X/bvd7UhyPT3KP7/3gmItS9mhft89mrQ5WSdcTtFsqxTLFS5cKXc13nYJp321Ctdu+RkkJbxe0SeTY/dZzFXPy/9LDRQ0FmUsNG9niZECqr1a9INFxgETeaMPYtmZMeXAb/HRD5LfPiapMhtfVxYn48oQQ7OhnMyn9GSS5STylIcDxOQ4nlMOFE4TgHZHSgzx74wvAnDjG6Bjp04WE4pzZzGszBr0l1Njo2AUyTOHPMkNzQBAxovkKbhYYt3fhd/QjlIJtjRSjjP+1Zs5hX3RxFzh+/KRqjs0zwSVc1JdbeNigf67Kwj14ZTj2VA+eMOF83hABboAAAAAAAAAA="></div></div>
+<header><div><h1 id="title">補助金申請 お打ち合わせ予約</h1><p id="lead">株式会社meeting technology ・ Google Meetで2時間</p></div></header>
+<main>
+<p id="msg" class="sub" role="status">読み込んでいます…</p>
+<section id="done" hidden><h2 id="doneT"></h2><p id="doneP" class="sub"></p><dl id="info"></dl>
+<div class="row" id="acts"><button class="b" id="chg">日時を変更する</button><button class="b" id="cxl">キャンセルする</button></div>
+<div id="sure" hidden><p class="pick">この予約をキャンセルしますか？</p><div class="row"><button class="b go" id="yes">キャンセルする</button><button class="b" id="no">戻る</button></div></div></section>
+<section id="pick" hidden><div class="two"><div><div class="mon"><button class="b" id="prev" aria-label="前の月">前の月</button><h2 id="mon"></h2><button class="b" id="next" aria-label="次の月">次の月</button></div><div class="cal" id="cal"></div></div>
+<div><h2 id="dayT">日にちを選んでください</h2><div class="times" id="times"></div></div></div>
+<form id="form" hidden><p class="pick" id="sel"></p><div id="fields">
+<label>会社名<input id="company" autocomplete="organization" maxlength="80" required></label>
+<label>お名前<input id="person" autocomplete="name" maxlength="60" required></label>
+<label>メールアドレス<input id="mail" type="email" autocomplete="email" maxlength="120" required></label>
+<label>申請する制度<select id="plan"><option value="">選んでください</option><option>省力化補助金</option><option>ものづくり補助金</option><option>わからない・その他</option></select></label>
+<label>相談したいこと（任意）<textarea id="memo" rows="3" maxlength="500"></textarea></label></div>
+<p class="err" id="err" role="alert" hidden></p><button class="b go" id="send">この日時で予約する</button></form></section>
+</main>
+<noscript><p style="padding:20px">このページの利用にはJavaScriptが必要です。お手数ですが弊社までご連絡ください。</p></noscript>
+<script>
+{
+const $=id=>document.getElementById(id),W=['日','月','火','水','木','金','土'];
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const D=d=>new Date(d+'T00:00:00'),P=n=>String(n).padStart(2,'0');
+const jp=d=>{const x=D(d);return (x.getMonth()+1)+'月'+x.getDate()+'日（'+W[x.getDay()]+'）'};
+const API='https://script.google.com/macros/s/AKfycbztzjWaJ0hIYs42hWKs3PXGr5BGjpkVrLJFOx6I3xRi8kZ72V9KZdUJdwLhkkW500HA/exec';
+const B=new URLSearchParams(location.search).get('b')||'',BOOT={mode:B?'manage':'book',token:B,title:'補助金申請 お打ち合わせ予約',company:'株式会社meeting technology'};
+// ログイン情報を送らずに通信するので、お客様のGoogleアカウントの状態に左右されない
+async function ask(url,o){
+  const c=new AbortController(),t=setTimeout(()=>c.abort(),45000);
+  try{const r=await fetch(url,{credentials:'omit',redirect:'follow',signal:c.signal,...o});return JSON.parse(await r.text())}finally{clearTimeout(t)}
+}
+async function call(fn,...args){
+  const body=JSON.stringify({fn,args}),read=/^get/.test(fn),post=()=>ask(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body});
+  let r;
+  try{r=await post()}
+  catch(e){
+    if(!read)throw new Error('通信が途切れました。招待メールが届いていれば手続きは完了しています。届かない場合は、もう一度お試しください。');
+    try{r=await ask(API+'?q='+encodeURIComponent(body))}catch(x){throw new Error('空き時間を読み込めませんでした。少し待ってから、ページを開き直してください。')}
+  }
+  if(!r||!r.ok)throw new Error(r&&r.error||'');
+  if(r.title){$('title').textContent=r.title;$('lead').textContent=r.company+' ・ Google Meetで2時間'}
+  return r.data;
+}
+const why=e=>String(e&&e.message||'').replace(/^(Exception|Error|エラー):\s*/,'')||'通信できませんでした。もう一度お試しください。';
+const msg=(t,bad)=>{$('msg').textContent=t||'';$('msg').className=bad?'err':'sub';$('msg').hidden=!t};
+let days={},today='',ym='',day='',time='',cur=null,busy=false;
+$('title').textContent=BOOT.title;
+
+function month(){
+  const [y,m]=ym.split('-').map(Number),pad=new Date(y,m-1,1).getDay(),last=new Date(y,m,0).getDate(),keys=Object.keys(days).sort();
+  $('mon').textContent=y+'年'+m+'月';
+  let h=W.map(w=>'<span>'+w+'</span>').join('')+'<i></i>'.repeat(pad);
+  for(let i=1;i<=last;i++){const d=ym+'-'+P(i);h+='<button type="button" data-d="'+d+'" aria-pressed="'+(d===day)+'"'+(days[d]?' aria-label="'+jp(d)+' 空きあり"':' disabled')+'>'+i+'</button>'}
+  $('cal').innerHTML=h;
+  $('prev').disabled=ym<=today.slice(0,7);$('next').disabled=!keys.length||ym>=keys[keys.length-1].slice(0,7);
+}
+function times(){
+  $('dayT').textContent=day?jp(day)+'の空き時間':'日にちを選んでください';
+  $('times').innerHTML=(days[day]||[]).map(s=>'<button type="button" data-t="'+esc(s.id)+'" aria-pressed="'+(s.id===time)+'">'+esc(s.t)+'〜'+esc(s.e)+'<small>残り'+(+s.n)+'枠</small></button>').join('');
+  const s=(days[day]||[]).find(x=>x.id===time);$('form').hidden=!s;if(s)$('sel').textContent=jp(day)+' '+s.t+'〜'+s.e;
+}
+function move(n){const [y,m]=ym.split('-').map(Number),x=new Date(y,m-1+n,1);ym=x.getFullYear()+'-'+P(x.getMonth()+1);month()}
+async function load(keep){
+  msg('空き時間を読み込んでいます…');
+  try{
+    const r=await call('getSlots',cur?cur.token:'');
+    days={};r.slots.forEach(s=>(days[s.d]=days[s.d]||[]).push(s));today=r.today;const k=Object.keys(days).sort();
+    if(!keep||!days[day])day=k[0]||'';
+    time='';ym=(day||today).slice(0,7);
+    msg(k.length?'':'現在、予約できる時間がありません。お手数ですが弊社までご連絡ください。');
+    $('pick').hidden=!k.length;month();times();
+  }catch(e){msg(why(e),true)}
+}
+function show(b,head,note){
+  cur=b;const off=b.state!=='予約中';
+  $('pick').hidden=true;$('done').hidden=false;$('sure').hidden=true;msg('');
+  $('doneT').textContent=head||(off?'この予約はキャンセル済みです':'ご予約の内容');$('doneP').textContent=note||'';
+  const rows=[['日時',esc(jp(b.date)+' '+b.start+'〜'+b.end)],['会社名',esc(b.company)],['お名前',esc(b.person)+' 様']];if(b.plan)rows.push(['制度',esc(b.plan)]);
+  if(!off){
+    if(/^https:/.test(b.meet))rows.push(['Google Meet','<a target="_blank" rel="noopener" href="'+esc(b.meet)+'">'+esc(b.meet)+'</a>']);
+    if(/^https:/.test(b.url))rows.push(['変更・取消','<a href="'+esc(b.url)+'">この予約の専用ページ</a>']);
+  }
+  $('info').innerHTML=rows.map(r=>'<dt>'+r[0]+'</dt><dd>'+r[1]+'</dd>').join('');
+  $('acts').hidden=off||b.past;$('title').scrollIntoView({block:'start'});
+}
+async function run(btn,label,fn){
+  if(busy)return;busy=true;const t=btn.textContent;btn.disabled=true;btn.textContent=label;
+  try{await fn()}finally{busy=false;btn.disabled=false;btn.textContent=t}
+}
+$('cal').onclick=e=>{const b=e.target.closest('[data-d]');if(!b||b.disabled)return;day=b.dataset.d;time='';month();times();if(innerWidth<=700)$('dayT').scrollIntoView({block:'start',behavior:'smooth'})};
+$('times').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;time=b.dataset.t;$('err').hidden=true;times();$('form').scrollIntoView({block:'start',behavior:'smooth'})};
+$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
+$('form').onsubmit=e=>{e.preventDefault();run($('send'),'送信しています…',async()=>{
+  $('err').hidden=true;
+  try{
+    if(cur)show(await call('changeBooking',cur.token,time),'日時を変更しました','新しい日時の招待メールをお送りしました。');
+    else show(await call('book',{slot:time,plan:$('plan').value,company:$('company').value,person:$('person').value,mail:$('mail').value,memo:$('memo').value}),'予約が完了しました','招待メールをお送りしました。当日はGoogle Meetのリンクからご参加ください。');
+  }catch(x){const t=why(x);if(/埋まって/.test(t)){await load(true);msg(t,true);$('title').scrollIntoView()}else{$('err').textContent=t;$('err').hidden=false}}
+})};
+$('chg').onclick=()=>{$('done').hidden=true;$('fields').hidden=true;$('fields').querySelectorAll('input').forEach(i=>i.disabled=true);$('send').textContent='この日時に変更する';load()};
+$('cxl').onclick=()=>{$('acts').hidden=true;$('sure').hidden=false;$('yes').focus()};
+$('no').onclick=()=>{$('acts').hidden=false;$('sure').hidden=true};
+$('yes').onclick=()=>run($('yes'),'処理しています…',async()=>{try{show(await call('cancelBooking',cur.token),'予約をキャンセルしました','キャンセルの確認メールをお送りしました。')}catch(x){msg(why(x),true)}});
+
+{
+  $('lead').textContent=[BOOT.company,'Google Meetで2時間'].filter(Boolean).join(' ・ ');
+  if(BOOT.mode==='manage')call('getBooking',BOOT.token).then(b=>show(b)).catch(e=>msg(why(e),true));
+  else load();
+}
+}
+</script></body></html>
