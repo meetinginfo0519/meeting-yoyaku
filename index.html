@@ -33,9 +33,9 @@ dl{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:10px 12px;margin:0
 <main>
 <p id="msg" class="sub" role="status">読み込んでいます…</p>
 <section id="done" hidden><h2 id="doneT"></h2><p id="doneP" class="sub"></p><dl id="info"></dl>
-<div class="row" id="acts"><button class="b" id="chg">希望を変える</button><button class="b" id="cxl">キャンセルする</button></div>
+<div class="row" id="acts"><button class="b" id="chg">日時を選び直す</button><button class="b" id="cxl">キャンセルする</button></div>
 <div id="sure" hidden><p class="pick">キャンセルしますか？</p><div class="row"><button class="b go" id="yes">キャンセルする</button><button class="b" id="no">戻る</button></div></div></section>
-<section id="pick" hidden><h2 id="pickT">ご希望の日時を、3つまで選んでください</h2><p class="sub" id="pickP"></p>
+<section id="pick" hidden><h2 id="pickT">ご都合のよい日時を、3つまで選んでください</h2><p class="sub" id="pickP"></p>
 <div id="dayList"></div>
 <div id="mine"><h2>選んだ日時</h2><ol id="ws"></ol><p class="err" id="full" role="status" hidden>3つまで選べます。どれかを外してから選んでください。</p></div>
 <form id="form"><div id="fields">
@@ -44,7 +44,7 @@ dl{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:10px 12px;margin:0
 <label>メールアドレス<input id="mail" type="email" autocomplete="email" maxlength="120" required></label>
 <label>申請する制度<select id="plan"><option value="">選んでください</option><option>省力化補助金</option><option>ものづくり補助金</option><option>わからない・その他</option></select></label>
 <label>相談したいこと（任意）<textarea id="memo" rows="3" maxlength="500"></textarea></label></div>
-<p class="err" id="err" role="alert" hidden></p><div class="row"><button class="b go" id="send">この希望で申し込む</button><button class="b" type="button" id="back" hidden>変更をやめる</button></div></form></section>
+<p class="err" id="err" role="alert" hidden></p><div class="row"><button class="b go" id="send">この内容で申し込む</button><button class="b" type="button" id="back" hidden>変更をやめる</button></div></form></section>
 </main>
 <noscript><p style="padding:20px">このページの利用にはJavaScriptが必要です。お手数ですが弊社までご連絡ください。</p></noscript>
 <script>
@@ -76,13 +76,12 @@ const why=e=>String(e&&e.message||'').replace(/^(Exception|Error|エラー):\s*/
 const msg=(t,bad)=>{$('msg').textContent=t||'';$('msg').className=bad?'err':'sub';$('msg').hidden=!t};
 let slots=[],info={},wish=[],cur=null,busy=false;
 $('title').textContent=BOOT.title;
-const at=s=>'<i>'+jp(s.d)+'</i> <i>'+s.t+'〜'+s.e+'</i>',N=i=>'第'+(i+1)+'希望';
+const at=s=>'<i>'+jp(s.d)+'</i> <i>'+s.t+'〜'+s.e+'</i>',order=()=>wish.sort((a,b)=>{const f=k=>{const s=slots.find(x=>x.id===k);return s.d+s.t};return f(a)<f(b)?-1:1});
 
 function draw(){
   const ds=[...new Set(slots.map(s=>s.d))].sort();
-  $('dayList').innerHTML=ds.map(d=>'<div class="day"><h3>'+jp(d)+'</h3><div class="times">'+slots.filter(s=>s.d===d).map(s=>{const i=wish.indexOf(s.id);return '<button type="button" data-t="'+esc(s.id)+'" aria-pressed="'+(i>=0)+'">'+esc(s.t)+'〜'+esc(s.e)+(i<0?'':'<small>'+N(i)+'</small>')+'</button>'}).join('')+'</div></div>').join('');
-  $('ws').innerHTML=[0,1,2].map(i=>{const s=slots.find(x=>x.id===wish[i]);
-    return '<li><span>'+N(i)+(i?'（任意）':'')+(s?'<b>'+at(s)+'</b>':'<b class="no">上から選んでください</b>')+'</span>'+(s?(i?'<button type="button" class="b" data-u="'+i+'" aria-label="'+N(i)+'を1つ上げる">上へ</button>':'')+'<button type="button" class="b" data-x="'+i+'" aria-label="'+N(i)+'を外す">外す</button>':'')+'</li>'}).join('');
+  $('dayList').innerHTML=ds.map(d=>'<div class="day"><h3>'+jp(d)+'</h3><div class="times">'+slots.filter(s=>s.d===d).map(s=>{const i=wish.indexOf(s.id);return '<button type="button" data-t="'+esc(s.id)+'" aria-pressed="'+(i>=0)+'">'+esc(s.t)+'〜'+esc(s.e)+(i<0?'':'<small>✓ 選択中</small>')+'</button>'}).join('')+'</div></div>').join('');
+  order();$('ws').innerHTML=wish.length?wish.map((id,i)=>'<li><span><b>'+at(slots.find(x=>x.id===id))+'</b></span><button type="button" class="b" data-x="'+i+'" aria-label="この日時を外す">外す</button></li>').join(''):'<li class="no">上の表から選んでください。</li>';
 }
 async function load(keep){
   msg('申し込める日時を読み込んでいます…');
@@ -90,7 +89,7 @@ async function load(keep){
     info=await call('getForm');slots=info.slots;wish=(keep||[]).filter(id=>slots.some(s=>s.id===id));
     msg(info.closed?'お申し込みの受付は終了しました。お手数ですが弊社までご連絡ください。':slots.length?'':'現在、お申し込みいただける日時がありません。お手数ですが弊社までご連絡ください。');
     $('pick').hidden=!slots.length;
-    $('pickP').textContent='第1希望から順に押してください。希望順位の高い方を優先して日時を決め、メールでお知らせします。'+(info.limit?'受付は'+info.limit+'までです。':'');
+    $('pickP').textContent='選んでいただいた中から1つに決めて、メールでお知らせします。3つ選んでいただくと、日時が決まりやすくなります。'+(info.limit?'受付は'+info.limit+'までです。':'');
     draw();
   }catch(e){msg(/対応していません/.test(why(e))?'ただいま準備中です。少し時間をおいて、もう一度開いてください。':why(e),true)}
 }
@@ -99,7 +98,7 @@ function show(b,head,note){
   $('pick').hidden=true;$('done').hidden=false;$('sure').hidden=true;msg('');
   $('doneT').textContent=head||(wait?'お申し込みの内容':on?'ご予約の内容':b.state==='キャンセル'?'キャンセル済みです':'このお打ち合わせは終了しました');
   $('doneP').textContent=note||(wait?'日時はまだ確定していません。'+(b.closed?'受付を締め切り、日時を調整しています。':b.limit?b.limit+'に受付を締め切ります。':'')+'決まりましたらメールでお知らせします。':on?'日時の変更は、弊社までご連絡ください。':'');
-  const rows=b.date?[['日時',esc(jp(b.date)+' '+b.start+'〜'+b.end)]]:b.wishes.map((w,i)=>[N(i),esc(w.date+' '+w.start+'〜'+w.end)]);
+  const rows=b.date?[['日時',esc(jp(b.date)+' '+b.start+'〜'+b.end)]]:[['選んだ日時',b.wishes.map(w=>esc(w.date+' '+w.start+'〜'+w.end)).join('<br>')]];
   rows.push(['会社名',esc(b.company)],['お名前',esc(b.person)+' 様']);if(b.plan)rows.push(['制度',esc(b.plan)]);
   if(on&&/^https:/.test(b.meet))rows.push(['Google Meet','<a target="_blank" rel="noopener" href="'+esc(b.meet)+'">'+esc(b.meet)+'</a>']);
   if((wait||on)&&/^https:/.test(b.url))rows.push([wait?'変更・取消':'取消','<a href="'+esc(b.url)+'">このお申し込みの専用ページ</a>']);
@@ -113,16 +112,16 @@ async function run(btn,label,fn){
 $('dayList').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;const id=b.dataset.t,i=wish.indexOf(id);$('err').hidden=true;
   $('full').hidden=i>=0||wish.length<3;if(i>=0)wish.splice(i,1);else if(wish.length<3)wish.push(id);else return $('full').scrollIntoView({block:'center'});
   draw();const n=[...document.querySelectorAll('[data-t]')].find(x=>x.dataset.t===id);if(n)n.focus({preventScroll:true})};
-$('ws').onclick=e=>{const x=e.target.closest('[data-x]'),u=e.target.closest('[data-u]');$('full').hidden=true;
-  if(x)wish.splice(+x.dataset.x,1);if(u){const i=+u.dataset.u;[wish[i-1],wish[i]]=[wish[i],wish[i-1]]}draw()};
-$('form').onsubmit=e=>{e.preventDefault();const bad=t=>{$('err').textContent=t;$('err').hidden=false};if(!wish.length)return bad('第1希望の日時を選んでください。');run($('send'),'送信しています…',async()=>{
+$('ws').onclick=e=>{const x=e.target.closest('[data-x]');$('full').hidden=true;
+  if(x)wish.splice(+x.dataset.x,1);draw()};
+$('form').onsubmit=e=>{e.preventDefault();const bad=t=>{$('err').textContent=t;$('err').hidden=false};if(!wish.length)return bad('ご都合のよい日時を選んでください。');run($('send'),'送信しています…',async()=>{
   $('err').hidden=true;
   try{
-    if(cur)show(await call('changeWishes',cur.token,wish),'希望を変更しました');
+    if(cur)show(await call('changeWishes',cur.token,wish),'日時を変更しました');
     else show(await call('apply',{wishes:wish,plan:$('plan').value,company:$('company').value,person:$('person').value,mail:$('mail').value,memo:$('memo').value}),'お申し込みを受け付けました');
   }catch(x){const t=why(x);if(/選び直して/.test(t)){await load(wish);bad(t)}else bad(t)}
 })};
-$('chg').onclick=async()=>{const w=cur.wishes.map(x=>x.id);$('done').hidden=true;$('fields').hidden=true;$('fields').querySelectorAll('input').forEach(i=>i.disabled=true);$('back').hidden=false;$('send').textContent='この希望に変える';await load(w)};
+$('chg').onclick=async()=>{const w=cur.wishes.map(x=>x.id);$('done').hidden=true;$('fields').hidden=true;$('fields').querySelectorAll('input').forEach(i=>i.disabled=true);$('back').hidden=false;$('send').textContent='この日時に変える';await load(w)};
 $('back').onclick=()=>show(cur);
 $('cxl').onclick=()=>{$('acts').hidden=true;$('sure').hidden=false;$('yes').focus()};
 $('no').onclick=()=>{$('acts').hidden=false;$('sure').hidden=true};
